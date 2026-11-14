@@ -187,7 +187,7 @@ function Row({ item, joined }: { item: QueueItem; joined: boolean }) {
           {item.from_catail ? (
             <span className="badge badge--catail">{t("catail.fromCatail")}</span>
           ) : (
-            item.staged && <span className="badge badge--soft">{t("queue.pasted")}</span>
+            item.pasted && <span className="badge badge--soft">{t("queue.pasted")}</span>
           )}
           {joined && <span className="badge badge--soft">{t("queue.joined")}</span>}
         </span>

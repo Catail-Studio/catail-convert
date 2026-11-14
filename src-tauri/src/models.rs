@@ -32,8 +32,10 @@ pub struct FileMetadata {
     pub needs_webview_decode: bool,
     /// In a temp folder (Ctrl+V, Catail), not a file of the user's: results go elsewhere.
     pub staged: bool,
-    /// Handed over by Catail (a capture or a queue item).
+    /// Handed over by Catail-SS (a capture or a queue item).
     pub from_catail: bool,
+    /// Came from the clipboard (Ctrl+V): saved in our own temp folder.
+    pub pasted: bool,
     /// Why this file can't be converted, if it can't.
     pub error: Option<String>,
 }

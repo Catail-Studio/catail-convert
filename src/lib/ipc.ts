@@ -17,6 +17,8 @@ export interface FileMetadata {
   staged: boolean;
   /** Handed over by Catail (a capture or a queue item). */
   from_catail: boolean;
+  /** Came from the clipboard (Ctrl+V). */
+  pasted: boolean;
   error: string | null;
 }
 

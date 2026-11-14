@@ -149,32 +149,32 @@
     "cancelled": "Stopped",
     "avif": "Couldn't read the AVIF",
     "unsupported": "This file can't be converted",
-    "CATAIL_MISSING": "Catail wasn't found"
+    "CATAIL_MISSING": "Catail-SS wasn't found"
   },
   "paste": {
     "stem": "clipboard"
   },
   "catail": {
-    "linked": "Linked with Catail",
-    "linkedHint": "Catail is open: you can add results to its queue and bring its queue in here.",
-    "queueWaiting": "{n} items wait in Catail's queue.",
+    "linked": "Linked with Catail-SS",
+    "linkedHint": "Catail-SS is open: you can add results to its queue and bring its queue in here.",
+    "queueWaiting": "{n} items wait in Catail-SS's queue.",
     "takeQueue": "Convert the queue",
     "takeQueueShort": "From the queue ({n})",
     "addToQueue": "Add to queue",
     "createQueue": "Start a queue",
     "addAllToQueue": "Add all to the queue",
-    "queued": "Added to Catail's queue. Press Ctrl+V in the target app to paste them all.",
-    "fromCatail": "From Catail",
-    "missing": "Catail wasn't found",
+    "queued": "Added to Catail-SS's queue. Press Ctrl+V in the target app to paste them all.",
+    "fromCatail": "From Catail-SS",
+    "missing": "Catail-SS wasn't found",
     "text": "Text",
-    "settingsTitle": "Together with Catail",
-    "stateRunning": "Catail is open and linked (version {v}).",
-    "stateInstalled": "Catail is installed but closed. Adding to its queue opens it.",
-    "stateMissing": "Catail isn't installed. It's the sister app that queues screenshots and pastes them all with one Ctrl+V.",
-    "follow": "Use Catail's cat and language",
-    "followHint": "Change the cat or the language in Catail and this follows.",
-    "autoQueue": "Add converted files to Catail's queue on their own",
+    "settingsTitle": "Together with Catail-SS",
+    "stateRunning": "Catail-SS is open and linked (version {v}).",
+    "stateInstalled": "Catail-SS is installed but closed. Adding to its queue opens it.",
+    "stateMissing": "Catail-SS isn't installed. It's the sister app that queues screenshots and pastes them all with one Ctrl+V.",
+    "follow": "Use Catail-SS's cat and language",
+    "followHint": "Change the cat or the language in Catail-SS and this follows.",
+    "autoQueue": "Add converted files to Catail-SS's queue on their own",
     "autoQueueHint": "Convert, then Ctrl+V in the target app: they paste in order.",
-    "pasteHint": "Ctrl+V adds from the clipboard or Catail's queue"
+    "pasteHint": "Ctrl+V adds from the clipboard or Catail-SS's queue"
   }
 }

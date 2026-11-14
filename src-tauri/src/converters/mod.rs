@@ -163,6 +163,7 @@ pub fn analyze(path: &Path) -> FileMetadata {
         needs_webview_decode: false,
         staged: is_staged(path),
         from_catail: is_from_catail(path),
+        pasted: path.starts_with(staging_dir()),
         error: None,
     };
     let info = match fs::metadata(path) {

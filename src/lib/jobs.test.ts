@@ -37,6 +37,7 @@ function item(path: string, format: string, category: QueueItem["category"], tar
     needs_webview_decode: false,
     staged: false,
     from_catail: false,
+    pasted: false,
     error: null,
     target,
     status: "idle",
