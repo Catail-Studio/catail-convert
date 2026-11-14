@@ -10,6 +10,7 @@ use tauri::ipc::{InvokeBody, Request, Response};
 use tauri::{AppHandle, Emitter, Manager};
 
 use crate::converters::{self, archive_conv, data_conv, media_conv, Context, OutputPlan};
+use crate::bridge::{self, Presence};
 use crate::models::{BatchSummary, ConversionJob, FileMetadata, GlobalConversionOptions};
 use crate::windows;
 
@@ -20,6 +21,8 @@ pub struct AppState {
     /// One flag per running batch; "cancel" raises them all.
     cancels: Mutex<Vec<Arc<AtomicBool>>>,
     installing: AtomicBool,
+    /// Files Catail handed to the cat box, waiting for it to take them.
+    pub box_files: Mutex<Vec<String>>,
 }
 
 fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
@@ -326,12 +329,53 @@ pub fn take_startup_files(state: tauri::State<AppState>) -> Vec<String> {
     std::mem::take(&mut *state.startup_files.lock().unwrap_or_else(|p| p.into_inner()))
 }
 
+/// Tells Catail (bridge.rs) this app's version, exe, cat and language. `None` keeps the last.
+pub fn announce(app: &AppHandle, cat: Option<String>, language: Option<String>) {
+    let last = bridge::read(bridge::CONVERT).unwrap_or_default();
+    bridge::announce(&Presence {
+        app: bridge::CONVERT.into(),
+        version: app.package_info().version.to_string(),
+        exe: std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default(),
+        cat: cat.unwrap_or(last.cat),
+        language: language.unwrap_or(last.language),
+        queue: None,
+    });
+}
+
+/// The window's language and cat: the tray speaks the language, Catail hears about both.
 #[tauri::command]
-pub async fn set_language(app: AppHandle, language: String) {
+pub async fn studio_sync(app: AppHandle, language: String, cat: String) {
+    let language = if language == "en" { "en".to_string() } else { "tr".to_string() };
     if let Some(state) = app.try_state::<windows::Language>() {
-        *state.0.lock().unwrap_or_else(|p| p.into_inner()) = if language == "en" { "en".into() } else { "tr".into() };
+        *state.0.lock().unwrap_or_else(|p| p.into_inner()) = language.clone();
     }
     windows::retitle_tray(&app);
+    announce(&app, Some(cat), Some(language));
+}
+
+/// Catail on this computer: installed, running, its cat, language and queue.
+#[tauri::command]
+pub fn catail_peer() -> bridge::Peer {
+    bridge::peer(bridge::CATAIL)
+}
+
+/// "Kuyruğa ekle": these files join Catail's queue (Catail starts if it isn't running).
+#[tauri::command]
+pub async fn send_to_catail(paths: Vec<String>) -> Result<(), String> {
+    let exe = bridge::find_exe(bridge::CATAIL).ok_or("CATAIL_MISSING")?;
+    let paths: Vec<String> = paths.into_iter().filter(|p| Path::new(p).exists()).collect();
+    if paths.is_empty() {
+        return Ok(());
+    }
+    let mut args = vec![bridge::ARG_ENQUEUE.to_string()];
+    args.extend(paths);
+    bridge::launch(&exe, &args).map_err(|e| e.to_string())
+}
+
+/// The files Catail handed to the cat box since it last asked.
+#[tauri::command]
+pub fn take_box_files(state: tauri::State<AppState>) -> Vec<String> {
+    std::mem::take(&mut *state.box_files.lock().unwrap_or_else(|p| p.into_inner()))
 }
 
 #[tauri::command]

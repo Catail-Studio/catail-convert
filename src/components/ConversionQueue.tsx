@@ -13,6 +13,7 @@ import {
   Folder,
   FolderOpen,
   ImageIcon,
+  ListPlus,
   LoaderCircle,
   X,
   type LucideIcon,
@@ -21,6 +22,7 @@ import { useState } from "react";
 import { translate } from "../i18n";
 import { changePercent, formatBytes } from "../lib/format";
 import { copyOutputToClipboard, revealInFolder, type Category } from "../lib/ipc";
+import { addToQueue, useCatail } from "../lib/catail";
 import { commonTargets, GROUP_ORDER, type QueueItem } from "../lib/jobs";
 import { describeError, useConvertStore, useT } from "../store/useConvertStore";
 
@@ -151,7 +153,20 @@ function Row({ item, joined }: { item: QueueItem; joined: boolean }) {
   const lang = useConvertStore((s) => s.settings.lang);
   const t = useT();
   const [copied, setCopied] = useState(false);
+  const [queued, setQueued] = useState(false);
+  const catail = useCatail((s) => s.peer);
+  const setNotice = useConvertStore((s) => s.setNotice);
   const output = item.outputs[0];
+
+  const enqueue = async () => {
+    try {
+      await addToQueue(item.outputs);
+      setQueued(true);
+      setNotice(t("catail.queued"));
+    } catch (e) {
+      setNotice(describeError(lang, String(e)));
+    }
+  };
 
   const copy = async () => {
     if (!output) return;
@@ -169,7 +184,11 @@ function Row({ item, joined }: { item: QueueItem; joined: boolean }) {
         <span className="row__file">{item.name}</span>
         <span className="row__meta">
           <span className="badge">{item.format.toUpperCase() || "?"}</span>
-          {item.staged && <span className="badge badge--soft">{t("queue.pasted")}</span>}
+          {item.from_catail ? (
+            <span className="badge badge--catail">{t("catail.fromCatail")}</span>
+          ) : (
+            item.staged && <span className="badge badge--soft">{t("queue.pasted")}</span>
+          )}
           {joined && <span className="badge badge--soft">{t("queue.joined")}</span>}
         </span>
       </div>
@@ -245,6 +264,15 @@ function Row({ item, joined }: { item: QueueItem; joined: boolean }) {
             <button className="icon-btn" data-label={copied ? t("queue.copied") : t("queue.copy")} onClick={() => void copy()}>
               {copied ? <ClipboardCheck size={16} /> : <Copy size={16} />}
             </button>
+            {catail.installed && (
+              <button
+                className={`icon-btn${queued ? " icon-btn--done" : ""}`}
+                data-label={(catail.queue?.count ?? 0) > 0 ? t("catail.addToQueue") : t("catail.createQueue")}
+                onClick={() => void enqueue()}
+              >
+                <ListPlus size={16} />
+              </button>
+            )}
           </>
         )}
         <button

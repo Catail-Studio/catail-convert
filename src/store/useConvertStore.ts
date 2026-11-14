@@ -34,6 +34,8 @@ export const defaultSettings = (): Settings => ({
   gifWidth: 480,
   combineImages: true,
   mergePdfs: false,
+  followCatail: true,
+  autoQueue: false,
 });
 
 interface State {
@@ -224,7 +226,7 @@ export function useT() {
 export function describeError(lang: "tr" | "en", raw: string | null): string {
   if (!raw) return "";
   const text = raw.replace(/^Error:\s*/, "");
-  const match = text.match(/\b(FFMPEG_MISSING|PDF_PASSWORD|PDF_NO_TEXT|PDF_RANGE|NO_SYSTEM_FONT|CLIPBOARD_EMPTY|NETWORK|CHECKSUM|BUSY|cancelled|avif)\b(?::(.*))?/);
+  const match = text.match(/\b(FFMPEG_MISSING|CATAIL_MISSING|PDF_PASSWORD|PDF_NO_TEXT|PDF_RANGE|NO_SYSTEM_FONT|CLIPBOARD_EMPTY|NETWORK|CHECKSUM|BUSY|cancelled|avif)\b(?::(.*))?/);
   if (!match) return text;
   const [, code, rest] = match;
   return translate(lang, `errors.${code}`, { x: (rest ?? "").trim() });

@@ -134,6 +134,24 @@ fn create_dropzone<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<WebviewWindo
     builder.build()
 }
 
+/// Catail's "Dönüştür": the cat box opens with these files and its format bubbles.
+pub fn open_box<R: Runtime>(app: &AppHandle<R>, paths: Vec<String>) {
+    if let Some(state) = app.try_state::<crate::commands::AppState>() {
+        state.box_files.lock().unwrap_or_else(|p| p.into_inner()).extend(paths);
+    }
+    match app.get_webview_window(DROPZONE) {
+        Some(window) => {
+            let _ = window.show();
+            let _ = window.set_focus();
+            let _ = app.emit_to(DROPZONE, "convert://box-files", ());
+        }
+        // A new box asks for its files once its page has loaded.
+        None => {
+            let _ = create_dropzone(app);
+        }
+    }
+}
+
 pub fn toggle_dropzone<R: Runtime>(app: &AppHandle<R>) {
     match app.get_webview_window(DROPZONE) {
         Some(window) => {

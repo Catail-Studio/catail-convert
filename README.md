@@ -43,6 +43,25 @@ hiçbir şey indirilmez. Uygulamanın internete çıktığı tek durum budur.
 - **Panodan:** uygulamada `Ctrl+V`; kopyalanan dosyalar, görsel ya da metin (JSON/XML/CSV/Markdown tanınır) listeye girer.
   Sonuç tek tıkla panoya geri kopyalanır.
 
+## Catail ile birlikte
+
+Catail (ekran görüntüsü ve pano kuyruğu) de yüklüyse iki uygulama birbirini bulur; biri olmadan öbürü yine çalışır.
+
+- **Catail'de:** alan seçince araç çubuğunda ve sağ tık menüsünde *Dönüştür* (görüntü Convert'in kedi kutusunda açılır);
+  kuyruk panelinde *Dönüştür* (tümü ya da seçilenler Convert'in stüdyo penceresinde açılır); tepside *Catail Convert'i aç*.
+- **Convert'te:** dönüştürülenler için *Kuyruğa ekle* / *Kuyruk oluştur* (satırda, altta ve kedi kutusunda); Catail'in kuyruğunda
+  bir şey varsa *Kuyruktakileri dönüştür*; ayarlarda *Catail'in kedisini ve dilini kullan* ve *Dönüştürülenleri kendiliğinden
+  kuyruğa ekle*.
+- Köprü tamamen yereldir: `%LOCALAPPDATA%\Catail Studio\bridge\` içinde her uygulamanın küçük bir JSON'u ve açıkken
+  tuttuğu bir kilit dosyası (`src-tauri/src/bridge.rs`, iki depoda aynı dosya). İşler diğer exe'ye komut satırıyla verilir:
+  Catail `--enqueue`, Convert `--box` / `--studio`.
+
+## Sürüm çıkarmak
+
+`package.json`, `src-tauri/Cargo.toml` ve `src-tauri/tauri.conf.json` içindeki sürümü yükselt, commit et, `vX.Y.Z` etiketini
+gönder. GitHub Actions (`.github/workflows/release.yml`) testleri çalıştırır, kurulum dosyasını derler ve sürümü yayımlar; sitedeki
+indirme düğmeleri en yeni kurulum dosyasını kendiliğinden bulur.
+
 ## Geliştirme
 
 Gerekenler: Node.js 20+, Rust (stable), Windows 10/11, MSVC derleyicisi, WebView2.

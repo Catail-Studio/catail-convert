@@ -1,9 +1,10 @@
 // The main window: the cat on the left, the list on the right, output and progress below.
 import { open } from "@tauri-apps/plugin-dialog";
-import { Box, FolderOpen, Package, Play, Settings2, Square, Trash2, WifiOff } from "lucide-react";
+import { Box, FolderOpen, Link2, ListPlus, Package, Play, Settings2, Square, Trash2, WifiOff } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import studioLogoLight from "../assets/catail-studio-light.png";
 import studioLogo from "../assets/catail-studio.png";
+import { addToQueue, queueCount, queuePaths, useCatail } from "../lib/catail";
 import { formatBytes } from "../lib/format";
 import { usePasteShortcut, useFileDrop } from "../lib/hooks";
 import { ffmpegStatus, onAddPaths, onProgress, packOutputs, pasteFromClipboard, revealInFolder, takeStartupFiles, toggleDropzone } from "../lib/ipc";
@@ -31,6 +32,8 @@ export function StudioWindow() {
   const [askFfmpeg, setAskFfmpeg] = useState<null | "install" | "convert">(null);
   const [celebrate, setCelebrate] = useState(false);
   const [zipPath, setZipPath] = useState<string | null>(null);
+  const catail = useCatail((s) => s.peer);
+  const waiting = queueCount(catail);
 
   useEffect(() => {
     void ffmpegStatus().then((s) => setFfmpegReady(s.installed)).catch(() => setFfmpegReady(false));
@@ -86,6 +89,9 @@ export function StudioWindow() {
     if (result && result.succeeded > 0) {
       setCelebrate(true);
       setTimeout(() => setCelebrate(false), 5200);
+      // Straight on into Catail's queue, ready for one Ctrl+V.
+      const { settings: now } = useConvertStore.getState();
+      if (now.autoQueue && useCatail.getState().peer.installed) await sendToQueue(result.outputs);
     }
   };
 
@@ -103,6 +109,25 @@ export function StudioWindow() {
   };
 
   const outputs = items.flatMap((i) => i.outputs);
+
+  const sendToQueue = async (paths: string[]) => {
+    try {
+      await addToQueue(paths);
+      setNotice(t("catail.queued"));
+    } catch (e) {
+      setNotice(describeError(settings.lang, String(e)));
+    }
+  };
+
+  /** "Kuyruktakileri dönüştür": Catail's queue joins the list. */
+  const takeQueue = async () => {
+    const items = useCatail.getState().peer.queue?.items ?? [];
+    try {
+      await addPaths(await queuePaths(items, t("catail.text")));
+    } catch (e) {
+      setNotice(describeError(settings.lang, String(e)));
+    }
+  };
   const zip = async () => {
     try {
       const path = await packOutputs(outputs, "zip");
@@ -125,6 +150,12 @@ export function StudioWindow() {
           <WifiOff size={13} />
           {t("app.offline")}
         </span>
+        {catail.running && (
+          <span className="pill pill--catail" title={t("catail.linkedHint")}>
+            <Link2 size={13} />
+            {t("catail.linked")}
+          </span>
+        )}
         <div className="studio__header-actions">
           <button className="btn btn--ghost" title={t("app.catBoxHint")} onClick={() => void toggleDropzone()}>
             <Box size={16} />
@@ -138,8 +169,23 @@ export function StudioWindow() {
       </header>
 
       <main className="studio__main">
-        <DropzoneArea state={mascot} progress={progress} onPaths={(p) => void addPaths(p)} onPaste={() => void paste()} />
+        <DropzoneArea
+          state={mascot}
+          progress={progress}
+          pasteHint={catail.installed ? t("catail.pasteHint") : undefined}
+          onPaths={(p) => void addPaths(p)}
+          onPaste={() => void paste()}
+        />
         <div className="studio__list">
+          {waiting > 0 && (
+            <div className="catail-strip">
+              <span className="catail-strip__cat" aria-hidden="true" />
+              <span>{t("catail.queueWaiting", { n: waiting })}</span>
+              <button className="btn btn--small btn--accent" disabled={running} onClick={() => void takeQueue()}>
+                {t("catail.takeQueue")}
+              </button>
+            </div>
+          )}
           {items.length === 0 ? (
             <div className="empty">
               <p className="empty__title">{t("app.offlineHint")}</p>
@@ -218,6 +264,12 @@ export function StudioWindow() {
                 <FolderOpen size={16} />
                 {t("footer.revealAll")}
               </button>
+              {catail.installed && (
+                <button className="btn" onClick={() => void sendToQueue(outputs)}>
+                  <ListPlus size={16} />
+                  {outputs.length > 1 ? t("catail.addAllToQueue") : waiting > 0 ? t("catail.addToQueue") : t("catail.createQueue")}
+                </button>
+              )}
               {outputs.length > 1 && (
                 <button className="btn" onClick={() => void zip()}>
                   <Package size={16} />

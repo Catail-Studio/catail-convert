@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { MiniDropzone } from "./components/MiniDropzone";
 import { StudioWindow } from "./components/StudioWindow";
 import { wearCat } from "./lib/cats";
-import { setLanguage } from "./lib/ipc";
+import { studioSync } from "./lib/ipc";
+import { useCatailBridge } from "./lib/catail";
 import { useConvertStore } from "./store/useConvertStore";
 
 function windowLabel(): string {
@@ -20,11 +21,13 @@ export function App() {
   const cat = useConvertStore((s) => s.settings.cat);
   const lang = useConvertStore((s) => s.settings.lang);
 
+  useCatailBridge();
+
   useEffect(() => wearCat(cat), [cat]);
   useEffect(() => {
     document.documentElement.lang = lang;
-    if (label === "main") void setLanguage(lang).catch(() => undefined);
-  }, [lang, label]);
+    if (label === "main") void studioSync(lang, cat).catch(() => undefined);
+  }, [lang, cat, label]);
 
   useEffect(() => {
     document.documentElement.dataset.window = label;

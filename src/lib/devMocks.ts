@@ -8,6 +8,15 @@ export function installBrowserMocks() {
   mockIPC(
     (cmd) => {
       switch (cmd) {
+        case "catail_peer":
+          return {
+            installed: true,
+            running: true,
+            version: "0.9.8",
+            cat: null,
+            language: null,
+            queue: { count: 3, text_mode: false, items: [] },
+          };
         case "ffmpeg_status":
           return { installed: false, path: null, source: "" };
         case "take_startup_files":

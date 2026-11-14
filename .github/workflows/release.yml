@@ -1,0 +1,48 @@
+name: Release
+
+# Builds the Windows installer and publishes it as a GitHub release whenever a version tag such
+# as v0.1.0 is pushed. The studio's website links to the newest installer by itself.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Test
+        run: |
+          npm test
+          cargo test --manifest-path src-tauri/Cargo.toml
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: Catail Convert ${{ github.ref_name }}
+          releaseBody: |
+            Kurulum için `Catail.Convert_..._x64-setup.exe` dosyasını indirip çalıştırın. Windows 10 ve 11, 64 bit.
+            Kurulum dosyası henüz kod imzalı değil; Windows SmartScreen uyarırsa "Ek bilgi" → "Yine de çalıştır".
+
+            To install, download and run `Catail.Convert_..._x64-setup.exe`. Windows 10 and 11, 64-bit.
+          releaseDraft: false
+          prerelease: false

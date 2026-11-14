@@ -36,6 +36,10 @@ export interface Settings {
   combineImages: boolean;
   /** Every PDF in the list is merged into one. */
   mergePdfs: boolean;
+  /** Wear Catail's cat and speak its language, when Catail is installed. */
+  followCatail: boolean;
+  /** Finished files go into Catail's queue on their own. */
+  autoQueue: boolean;
 }
 
 export const GROUP_ORDER: Category[] = ["image", "document", "data", "archive", "media", "folder", "unknown"];

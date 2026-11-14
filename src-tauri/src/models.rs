@@ -30,8 +30,10 @@ pub struct FileMetadata {
     pub needs_ffmpeg: bool,
     /// Pixels the window must decode for us (AVIF: WebView2 can, pure Rust can't).
     pub needs_webview_decode: bool,
-    /// Put in our temp folder by Ctrl+V, not a file of the user's.
+    /// In a temp folder (Ctrl+V, Catail), not a file of the user's: results go elsewhere.
     pub staged: bool,
+    /// Handed over by Catail (a capture or a queue item).
+    pub from_catail: bool,
     /// Why this file can't be converted, if it can't.
     pub error: Option<String>,
 }

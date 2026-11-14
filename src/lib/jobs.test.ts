@@ -18,6 +18,8 @@ const settings: Settings = {
   gifWidth: 480,
   combineImages: true,
   mergePdfs: false,
+  followCatail: true,
+  autoQueue: false,
 };
 
 let n = 0;
@@ -34,6 +36,7 @@ function item(path: string, format: string, category: QueueItem["category"], tar
     needs_ffmpeg: false,
     needs_webview_decode: false,
     staged: false,
+    from_catail: false,
     error: null,
     target,
     status: "idle",

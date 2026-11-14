@@ -1,5 +1,6 @@
 // Quality, size limits, privacy, CSV and PDF options, media settings, language and theme.
-import { CircleCheck, CircleDashed, X } from "lucide-react";
+import { CircleCheck, CircleDashed, Link2, X } from "lucide-react";
+import { useCatail } from "../lib/catail";
 import { LANGUAGES } from "../i18n";
 import { CAT_THEMES } from "../lib/cats";
 import { useConvertStore, useT } from "../store/useConvertStore";
@@ -22,6 +23,7 @@ export function SettingsDrawer({ open, onClose, ffmpegReady }: Props) {
   const s = useConvertStore((st) => st.settings);
   const update = useConvertStore((st) => st.updateSettings);
   const t = useT();
+  const catail = useCatail((st) => st.peer);
 
   return (
     <>
@@ -175,12 +177,42 @@ export function SettingsDrawer({ open, onClose, ffmpegReady }: Props) {
           </section>
 
           <section>
+            <h2>{t("catail.settingsTitle")}</h2>
+            <p className={`ffmpeg-state${catail.running ? " ffmpeg-state--ok" : ""}`}>
+              {catail.running ? <Link2 size={15} /> : <CircleDashed size={15} />}
+              {catail.running
+                ? t("catail.stateRunning", { v: catail.version ?? "?" })
+                : catail.installed
+                  ? t("catail.stateInstalled")
+                  : t("catail.stateMissing")}
+            </p>
+            {catail.installed && (
+              <>
+                <label className="check check--block">
+                  <input type="checkbox" checked={s.followCatail} onChange={(e) => update({ followCatail: e.target.checked })} />
+                  <span>
+                    {t("catail.follow")}
+                    <small>{t("catail.followHint")}</small>
+                  </span>
+                </label>
+                <label className="check check--block">
+                  <input type="checkbox" checked={s.autoQueue} onChange={(e) => update({ autoQueue: e.target.checked })} />
+                  <span>
+                    {t("catail.autoQueue")}
+                    <small>{t("catail.autoQueueHint")}</small>
+                  </span>
+                </label>
+              </>
+            )}
+          </section>
+
+          <section>
             <h2>{t("settings.look")}</h2>
             <div className="field">
               <span className="field__label">{t("settings.language")}</span>
               <div className="segmented">
                 {LANGUAGES.map(([code, name]) => (
-                  <button key={code} className={s.lang === code ? "active" : ""} onClick={() => update({ lang: code })}>
+                  <button key={code} className={s.lang === code ? "active" : ""} onClick={() => update({ lang: code, followCatail: false })}>
                     {name}
                   </button>
                 ))}
@@ -194,7 +226,7 @@ export function SettingsDrawer({ open, onClose, ffmpegReady }: Props) {
                     key={cat}
                     data-cat={cat}
                     className={`theme-card${s.cat === cat ? " theme-card--on" : ""}`}
-                    onClick={() => update({ cat })}
+                    onClick={() => update({ cat, followCatail: false })}
                   >
                     <span className="theme-card__art" />
                     <span>{t(`themes.${cat}`)}</span>

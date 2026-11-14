@@ -148,9 +148,33 @@
     "BUSY": "Kurulum zaten sürüyor",
     "cancelled": "Durduruldu",
     "avif": "AVIF okunamadı",
-    "unsupported": "Bu dosya dönüştürülemiyor"
+    "unsupported": "Bu dosya dönüştürülemiyor",
+    "CATAIL_MISSING": "Catail bulunamadı"
   },
   "paste": {
     "stem": "pano"
+  },
+  "catail": {
+    "linked": "Catail ile bağlı",
+    "linkedHint": "Catail açık: sonuçları kuyruğuna ekleyebilir, kuyruğunu buraya alabilirsin.",
+    "queueWaiting": "Catail kuyruğunda {n} öğe var.",
+    "takeQueue": "Kuyruktakileri dönüştür",
+    "takeQueueShort": "Kuyruktan al ({n})",
+    "addToQueue": "Kuyruğa ekle",
+    "createQueue": "Kuyruk oluştur",
+    "addAllToQueue": "Hepsini kuyruğa ekle",
+    "queued": "Catail kuyruğuna eklendi. Hedef uygulamada Ctrl+V ile hepsini yapıştır.",
+    "fromCatail": "Catail'den",
+    "missing": "Catail bulunamadı",
+    "text": "Metin",
+    "settingsTitle": "Catail ile birlikte",
+    "stateRunning": "Catail açık ve bağlı (sürüm {v}).",
+    "stateInstalled": "Catail yüklü ama şu an kapalı. Kuyruğa eklersen açılır.",
+    "stateMissing": "Catail yüklü değil. Ekran görüntülerini sıraya dizip tek Ctrl+V ile yapıştıran kardeş uygulama.",
+    "follow": "Catail'in kedisini ve dilini kullan",
+    "followHint": "Catail'de kediyi ya da dili değiştirince burası da değişir.",
+    "autoQueue": "Dönüştürülenleri kendiliğinden Catail kuyruğuna ekle",
+    "autoQueueHint": "Dönüştür, sonra hedef uygulamada Ctrl+V: hepsi sırayla yapıştırılır.",
+    "pasteHint": "Ctrl+V: panodan ya da Catail kuyruğundan ekle"
   }
 }

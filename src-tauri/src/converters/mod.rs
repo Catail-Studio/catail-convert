@@ -134,8 +134,16 @@ pub fn staging_dir() -> PathBuf {
     std::env::temp_dir().join("catail-convert")
 }
 
+/// In a temp folder (Ctrl+V content, Catail's captures and queue): results never go there,
+/// they go where the user can find them.
 pub fn is_staged(path: &Path) -> bool {
-    path.starts_with(staging_dir())
+    path.starts_with(staging_dir()) || path.starts_with(std::env::temp_dir())
+}
+
+/// Handed over by Catail: one of its queued captures, or a capture from its toolbar.
+pub fn is_from_catail(path: &Path) -> bool {
+    let temp = std::env::temp_dir();
+    path.starts_with(temp.join("catail")) || path.starts_with(temp.join("catail-to-convert"))
 }
 
 pub fn analyze(path: &Path) -> FileMetadata {
@@ -154,6 +162,7 @@ pub fn analyze(path: &Path) -> FileMetadata {
         needs_ffmpeg: false,
         needs_webview_decode: false,
         staged: is_staged(path),
+        from_catail: is_from_catail(path),
         error: None,
     };
     let info = match fs::metadata(path) {

@@ -15,6 +15,8 @@ export interface FileMetadata {
   needs_ffmpeg: boolean;
   needs_webview_decode: boolean;
   staged: boolean;
+  /** Handed over by Catail (a capture or a queue item). */
+  from_catail: boolean;
   error: string | null;
 }
 
@@ -84,7 +86,8 @@ export const revealInFolder = (path: string) => invoke<void>("reveal_in_folder",
 export const packOutputs = (paths: string[], format: "zip" | "tar.gz" = "zip") =>
   invoke<string>("pack_outputs", { paths, format });
 export const takeStartupFiles = () => invoke<string[]>("take_startup_files");
-export const setLanguage = (language: string) => invoke<void>("set_language", { language });
+/** Tells the tray the language, and Catail (bridge) the language and cat. */
+export const studioSync = (language: string, cat: string) => invoke<void>("studio_sync", { language, cat });
 export const showMain = (paths?: string[]) => invoke<void>("show_main", { paths: paths ?? null });
 export const hideDropzone = () => invoke<void>("hide_dropzone");
 export const toggleDropzone = () => invoke<void>("toggle_dropzone");
@@ -98,3 +101,30 @@ export const onFfmpegProgress = (handler: (payload: DownloadProgress) => void): 
   listen<DownloadProgress>("ffmpeg://progress", (event) => handler(event.payload));
 export const onAddPaths = (handler: (paths: string[]) => void): Promise<UnlistenFn> =>
   listen<string[]>("convert://add-paths", (event) => handler(event.payload));
+
+// ---- Catail (the studio's queue app), through the local bridge ----
+
+export interface CatailQueueEntry {
+  kind: "image" | "text" | "file";
+  path: string | null;
+  text: string | null;
+  name: string | null;
+}
+
+export interface CatailPeer {
+  installed: boolean;
+  running: boolean;
+  version: string | null;
+  cat: string | null;
+  language: string | null;
+  queue: { count: number; text_mode: boolean; items: CatailQueueEntry[] } | null;
+}
+
+/** Whether Catail is on this computer and running, and what is in its queue. Offline. */
+export const catailPeer = () => invoke<CatailPeer>("catail_peer");
+/** Adds these files to Catail's queue; Catail starts if it isn't running. */
+export const sendToCatail = (paths: string[]) => invoke<void>("send_to_catail", { paths });
+/** Files Catail handed to the cat box ("Dönüştür" on its capture toolbar). */
+export const takeBoxFiles = () => invoke<string[]>("take_box_files");
+export const onBoxFiles = (handler: () => void): Promise<UnlistenFn> =>
+  listen("convert://box-files", () => handler());

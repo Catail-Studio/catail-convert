@@ -8,11 +8,13 @@ import { CatMascot, type MascotState } from "./CatMascot";
 interface Props {
   state: MascotState;
   progress: number;
+  /** Replaces the Ctrl+V hint (with Catail installed, Ctrl+V can bring its queue in). */
+  pasteHint?: string;
   onPaths: (paths: string[]) => void;
   onPaste: () => void;
 }
 
-export function DropzoneArea({ state, progress, onPaths, onPaste }: Props) {
+export function DropzoneArea({ state, progress, pasteHint, onPaths, onPaste }: Props) {
   const t = useT();
 
   const pickFiles = async () => {
@@ -50,7 +52,7 @@ export function DropzoneArea({ state, progress, onPaths, onPaste }: Props) {
       </div>
       <button className="dropzone__paste" onClick={onPaste}>
         <ClipboardPaste size={14} />
-        {t("drop.paste")}
+        {pasteHint ?? t("drop.paste")}
       </button>
     </section>
   );

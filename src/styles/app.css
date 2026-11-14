@@ -1236,3 +1236,49 @@ input[type="range"] {
     grid-column: 1 / -1;
   }
 }
+
+/* --- Catail, the sister app --- */
+
+.pill--catail {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.badge--catail {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.icon-btn--done {
+  color: var(--tint-500);
+}
+
+/* Catail's queue has something: a strip above the list offers to bring it in. */
+.catail-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid var(--tint-300);
+  border-radius: var(--radius-lg);
+  background: var(--tint-100);
+  font-size: 13px;
+  font-weight: 600;
+  animation: rise-in var(--normal) var(--ease-out);
+}
+
+.catail-strip .btn {
+  margin-left: auto;
+}
+
+.catail-strip__cat {
+  flex: none;
+  width: 44px;
+  aspect-ratio: 342 / 150;
+  background: var(--cat-head) center top / 100% auto no-repeat;
+}
+
+:root[data-cat="plain"] .catail-strip__cat {
+  display: none;
+}

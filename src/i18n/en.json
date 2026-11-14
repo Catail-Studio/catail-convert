@@ -148,9 +148,33 @@
     "BUSY": "Already installing",
     "cancelled": "Stopped",
     "avif": "Couldn't read the AVIF",
-    "unsupported": "This file can't be converted"
+    "unsupported": "This file can't be converted",
+    "CATAIL_MISSING": "Catail wasn't found"
   },
   "paste": {
     "stem": "clipboard"
+  },
+  "catail": {
+    "linked": "Linked with Catail",
+    "linkedHint": "Catail is open: you can add results to its queue and bring its queue in here.",
+    "queueWaiting": "{n} items wait in Catail's queue.",
+    "takeQueue": "Convert the queue",
+    "takeQueueShort": "From the queue ({n})",
+    "addToQueue": "Add to queue",
+    "createQueue": "Start a queue",
+    "addAllToQueue": "Add all to the queue",
+    "queued": "Added to Catail's queue. Press Ctrl+V in the target app to paste them all.",
+    "fromCatail": "From Catail",
+    "missing": "Catail wasn't found",
+    "text": "Text",
+    "settingsTitle": "Together with Catail",
+    "stateRunning": "Catail is open and linked (version {v}).",
+    "stateInstalled": "Catail is installed but closed. Adding to its queue opens it.",
+    "stateMissing": "Catail isn't installed. It's the sister app that queues screenshots and pastes them all with one Ctrl+V.",
+    "follow": "Use Catail's cat and language",
+    "followHint": "Change the cat or the language in Catail and this follows.",
+    "autoQueue": "Add converted files to Catail's queue on their own",
+    "autoQueueHint": "Convert, then Ctrl+V in the target app: they paste in order.",
+    "pasteHint": "Ctrl+V adds from the clipboard or Catail's queue"
   }
 }
