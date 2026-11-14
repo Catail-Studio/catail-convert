@@ -1,0 +1,16 @@
+# Rust / Tauri
+target/
+src-tauri/gen/
+
+# Node
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript build cache
+*.tsbuildinfo

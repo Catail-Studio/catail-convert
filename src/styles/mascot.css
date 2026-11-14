@@ -1,0 +1,501 @@
+/* The cat mascot. Head, paws and body come from the chosen cat (cat-art.css); the box front is
+   shared. Positions are percentages of the 342 × 256 box picture, as in Catail. */
+
+.mascot {
+  position: relative;
+  width: var(--mascot-w, 220px);
+  user-select: none;
+}
+
+.mascot__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 342 / 256;
+  transform-origin: 50% 100%;
+  animation: box-settle 7s var(--ease-in-out) infinite 2s;
+}
+
+.mascot__head,
+.mascot__front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mascot__front {
+  z-index: 3;
+  transition: filter var(--normal) var(--ease-out);
+}
+
+.mascot__head {
+  z-index: 1;
+  transform-origin: 50% 36%;
+  rotate: calc(var(--look-x, 0) * 5deg);
+  translate: calc(var(--look-x, 0) * 2px) 0;
+  transition:
+    rotate 160ms linear,
+    translate 160ms linear,
+    transform 380ms var(--ease-pop);
+  animation: breathe 3.4s var(--ease-in-out) infinite;
+}
+
+.mascot__head img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: var(--cat-head);
+}
+
+/* Cut along the ears' roots; the ears reach a little past the cut, so no seam shows. */
+.mascot__skull {
+  clip-path: polygon(0 100%, 0 29.3%, 20.5% 29.3%, 33.9% 8.6%, 33.9% 0, 62% 0, 62% 8.6%, 76.6% 29.3%, 100% 29.3%, 100% 100%);
+}
+
+.mascot__ear--left {
+  clip-path: polygon(0 0, 35.7% 0, 35.7% 10.2%, 22.2% 32%, 0 32%);
+  transform-origin: 27.2% 18.7%;
+}
+
+.mascot__ear--right {
+  clip-path: polygon(60.2% 0, 100% 0, 100% 32%, 75% 32%, 60.2% 10.2%);
+  transform-origin: 69.3% 18.7%;
+  --flick: 1;
+}
+
+/* The light in its eyes shows where it looks. */
+.mascot__glint {
+  position: absolute;
+  top: 28.5%;
+  width: 5.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  translate: calc(var(--look-x, 0) * 70%) calc(var(--look-y, 0) * 45%);
+  transition: translate 120ms linear;
+}
+
+.mascot__glint--left {
+  left: 33.6%;
+}
+
+.mascot__glint--right {
+  left: 57.6%;
+}
+
+/* Eyelids, open; a blink now and then. */
+.mascot__lid {
+  position: absolute;
+  top: 19.5%;
+  width: 14%;
+  height: 17.5%;
+  border-radius: 50% 50% 40% 40%;
+  background: var(--cat-lid);
+  box-shadow: 0 1px 0 var(--cat-lid-edge);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: blink 5.6s var(--ease-in-out) infinite;
+}
+
+.mascot__lid--left {
+  left: 29%;
+}
+
+.mascot__lid--right {
+  left: 53.4%;
+}
+
+.mascot__paw {
+  position: absolute;
+  z-index: 4;
+  top: 31%;
+  width: 11.5%;
+  opacity: 0;
+  transition:
+    opacity var(--fast) var(--ease-out),
+    transform 300ms var(--ease-pop);
+}
+
+.mascot__paw--left {
+  left: 21%;
+  content: var(--cat-foot-left);
+}
+
+.mascot__paw--right {
+  left: 67%;
+  content: var(--cat-foot-right);
+}
+
+.mascot__glow {
+  position: absolute;
+  inset: 8% 4% -4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(249, 155, 62, 0.55), rgba(249, 155, 62, 0));
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity var(--normal) var(--ease-out),
+    transform var(--normal) var(--ease-out);
+}
+
+/* The theme without a cat: an empty box with a file sign. */
+.mascot__plain {
+  display: none;
+}
+
+:root[data-cat="plain"] .mascot__head,
+:root[data-cat="plain"] .mascot__paw,
+:root[data-cat="plain"] .mascot__jumper {
+  display: none;
+}
+
+:root[data-cat="plain"] .mascot__plain {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 46%;
+  display: grid;
+  place-items: center;
+  width: 22%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--tint-500);
+}
+
+:root[data-cat="plain"] .mascot__plain svg {
+  width: 62%;
+  height: 62%;
+}
+
+/* --- Drag over: excited, paws up, the box glows amber. --- */
+
+.mascot--dragover .mascot__head {
+  transform: translateY(-12%);
+  animation: none;
+}
+
+.mascot--dragover .mascot__ear--left {
+  animation: ear-flick 900ms var(--ease-in-out) infinite;
+}
+
+.mascot--dragover .mascot__ear--right {
+  animation: ear-flick 900ms var(--ease-in-out) infinite 150ms;
+}
+
+.mascot--dragover .mascot__paw {
+  opacity: 1;
+}
+
+.mascot--dragover .mascot__paw--left {
+  transform: translate(-20%, -60%) rotate(-18deg);
+  animation: paw-wave 520ms var(--ease-in-out) infinite alternate;
+}
+
+.mascot--dragover .mascot__paw--right {
+  transform: translate(20%, -60%) rotate(18deg);
+  animation: paw-wave 520ms var(--ease-in-out) infinite alternate-reverse;
+  --wave: -1;
+}
+
+.mascot--dragover .mascot__glow {
+  opacity: 1;
+  transform: scale(1);
+  animation: glow-pulse 1.1s var(--ease-in-out) infinite alternate;
+}
+
+.mascot--dragover .mascot__front {
+  filter: drop-shadow(0 0 10px rgba(249, 155, 62, 0.85)) brightness(1.06);
+}
+
+.mascot--dragover .mascot__lid {
+  animation: none;
+}
+
+/* --- Converting: down in the box, paws flying, dust. --- */
+
+.mascot--converting .mascot__stage {
+  animation: box-shake 260ms linear infinite;
+}
+
+.mascot--converting .mascot__head {
+  transform: translateY(18%);
+  animation: dig 420ms var(--ease-in-out) infinite alternate;
+}
+
+.mascot--converting .mascot__paw {
+  opacity: 1;
+}
+
+.mascot--converting .mascot__paw--left {
+  animation: paw-dig 360ms var(--ease-in-out) infinite alternate;
+}
+
+.mascot--converting .mascot__paw--right {
+  animation: paw-dig 360ms var(--ease-in-out) infinite alternate-reverse;
+}
+
+.mascot--converting .mascot__lid {
+  transform: scaleY(0.5);
+  animation: none;
+}
+
+.mascot__dust {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.mascot__puff {
+  position: absolute;
+  left: calc(14% + var(--i) * 12%);
+  top: 30%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tint-200);
+  box-shadow: inset -3px -3px 0 var(--tint-300);
+  opacity: 0;
+  animation: puff 900ms var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 130ms);
+}
+
+.mascot__pct {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  translate: -50% 0;
+  z-index: 6;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ink-900);
+  color: var(--tint-50);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow);
+}
+
+/* --- Success: out of the box with the file, purring. --- */
+
+.mascot--success .mascot__head {
+  transform: translateY(45%);
+  opacity: 0;
+  transition: opacity var(--fast) linear, transform var(--fast) linear;
+}
+
+.mascot__jumper {
+  position: absolute;
+  z-index: 2;
+  left: 22%;
+  bottom: 38%;
+  width: 56%;
+  aspect-ratio: 332 / 335;
+  transform-origin: 50% 100%;
+  animation: jump-out 640ms var(--ease-pop) both;
+}
+
+.mascot__body {
+  width: 100%;
+  height: 100%;
+  content: var(--cat-body);
+}
+
+.mascot__file {
+  position: absolute;
+  left: -6%;
+  top: 6%;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: var(--surface-raised);
+  color: var(--tint-500);
+  box-shadow: 0 4px 10px rgba(var(--shadow-rgb), 0.25);
+  rotate: -12deg;
+  animation: file-wave 1.4s var(--ease-in-out) infinite alternate 640ms;
+}
+
+.mascot__file svg {
+  width: 64%;
+  height: 64%;
+}
+
+/* Purring: soft rings rise from its chest. */
+.mascot__purr {
+  position: absolute;
+  right: -4%;
+  top: 38%;
+  width: 18%;
+  aspect-ratio: 1;
+  border: 2px solid var(--tint-400);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  rotate: 45deg;
+  opacity: 0;
+  animation: purr 1.5s var(--ease-out) infinite;
+}
+
+.mascot__purr--2 {
+  animation-delay: 0.5s;
+}
+
+.mascot__purr--3 {
+  animation-delay: 1s;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1.2%) scale(1.012);
+  }
+}
+
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(0);
+  }
+  93% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes ear-flick {
+  0%,
+  34%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: rotate(calc(var(--flick, -1) * 16deg));
+  }
+  16% {
+    transform: rotate(calc(var(--flick, -1) * -5deg));
+  }
+  25% {
+    transform: rotate(calc(var(--flick, -1) * 11deg));
+  }
+}
+
+@keyframes paw-wave {
+  from {
+    rotate: calc(var(--wave, 1) * -10deg);
+  }
+  to {
+    rotate: calc(var(--wave, 1) * 12deg);
+    translate: 0 -12%;
+  }
+}
+
+@keyframes glow-pulse {
+  to {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+@keyframes box-settle {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  91% {
+    transform: rotate(-1.6deg);
+  }
+  94% {
+    transform: rotate(1.2deg);
+  }
+  97% {
+    transform: rotate(-0.4deg);
+  }
+}
+
+@keyframes box-shake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(-1.2%, 0.6%) rotate(-1.2deg);
+  }
+  75% {
+    transform: translate(1.2%, -0.4%) rotate(1.2deg);
+  }
+}
+
+@keyframes dig {
+  to {
+    transform: translateY(26%) rotate(-3deg);
+  }
+}
+
+@keyframes paw-dig {
+  from {
+    transform: translateY(10%) rotate(-25deg);
+  }
+  to {
+    transform: translateY(-70%) rotate(20deg);
+  }
+}
+
+@keyframes puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 30%) scale(0.3);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc((var(--i) - 3) * 22%), -120%) scale(1.15);
+  }
+}
+
+@keyframes jump-out {
+  0% {
+    transform: translateY(70%) scale(0.85);
+  }
+  60% {
+    transform: translateY(-8%) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes file-wave {
+  to {
+    rotate: 6deg;
+    translate: 0 -6%;
+  }
+}
+
+@keyframes purr {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(40%, -60%) scale(1.3);
+  }
+}

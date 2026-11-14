@@ -1,0 +1,111 @@
+/* Each cat's pictures and paw cursors, as in the Catail app. */
+:root,
+[data-cat="orange"] {
+  --cat-head: url("./cats/box-head.png");
+  --cat-body: url("./cats/standing-body.png");
+  --cat-foot-left: url("./cats/foot-left.png");
+  --cat-foot-right: url("./cats/foot-right.png");
+  --paw-default: image-set(url("./cursors/paw.png") 1x, url("./cursors/paw@2x.png") 2x) 2 9, default;
+  --paw: image-set(url("./cursors/pointer.png") 1x, url("./cursors/pointer@2x.png") 2x) 7 7, pointer;
+  --paw-grab: image-set(url("./cursors/grab.png") 1x, url("./cursors/grab@2x.png") 2x) 9 7, grab;
+  --paw-grabbing: image-set(url("./cursors/grabbing.png") 1x, url("./cursors/grabbing@2x.png") 2x) 9 4, grabbing;
+  --paw-text: image-set(url("./cursors/text.png") 1x, url("./cursors/text@2x.png") 2x) 7 16, text;
+  --paw-cross: image-set(url("./cursors/cross.png") 1x, url("./cursors/cross@2x.png") 2x) 16 18, crosshair;
+  --paw-ew: image-set(url("./cursors/ew.png") 1x, url("./cursors/ew@2x.png") 2x) 22 15, ew-resize;
+  --paw-move: image-set(url("./cursors/move.png") 1x, url("./cursors/move@2x.png") 2x) 26 25, move;
+  --paw-ns: image-set(url("./cursors/ns.png") 1x, url("./cursors/ns@2x.png") 2x) 14 22, ns-resize;
+  --paw-nwse: image-set(url("./cursors/corner.png") 1x, url("./cursors/corner@2x.png") 2x) 18 18, nwse-resize;
+  --paw-nesw: image-set(url("./cursors/corner.png") 1x, url("./cursors/corner@2x.png") 2x) 18 18, nesw-resize;
+  --paw-blocked: image-set(url("./cursors/blocked.png") 1x, url("./cursors/blocked@2x.png") 2x) 8 5, not-allowed;
+}
+
+[data-cat="gray"] {
+  --cat-head: url("./cats/gray/box-head.png");
+  --cat-body: url("./cats/gray/standing-body.png");
+  --cat-foot-left: url("./cats/gray/foot-left.png");
+  --cat-foot-right: url("./cats/gray/foot-right.png");
+  --paw-default: image-set(url("./cursors/gray/paw.png") 1x, url("./cursors/gray/paw@2x.png") 2x) 2 9, default;
+  --paw: image-set(url("./cursors/gray/pointer.png") 1x, url("./cursors/gray/pointer@2x.png") 2x) 7 7, pointer;
+  --paw-grab: image-set(url("./cursors/gray/grab.png") 1x, url("./cursors/gray/grab@2x.png") 2x) 9 7, grab;
+  --paw-grabbing: image-set(url("./cursors/gray/grabbing.png") 1x, url("./cursors/gray/grabbing@2x.png") 2x) 9 4, grabbing;
+  --paw-text: image-set(url("./cursors/gray/text.png") 1x, url("./cursors/gray/text@2x.png") 2x) 7 16, text;
+  --paw-cross: image-set(url("./cursors/gray/cross.png") 1x, url("./cursors/gray/cross@2x.png") 2x) 16 18, crosshair;
+  --paw-ew: image-set(url("./cursors/gray/ew.png") 1x, url("./cursors/gray/ew@2x.png") 2x) 22 15, ew-resize;
+  --paw-move: image-set(url("./cursors/gray/move.png") 1x, url("./cursors/gray/move@2x.png") 2x) 26 25, move;
+  --paw-ns: image-set(url("./cursors/gray/ns.png") 1x, url("./cursors/gray/ns@2x.png") 2x) 14 22, ns-resize;
+  --paw-nwse: image-set(url("./cursors/gray/corner.png") 1x, url("./cursors/gray/corner@2x.png") 2x) 18 18, nwse-resize;
+  --paw-nesw: image-set(url("./cursors/gray/corner.png") 1x, url("./cursors/gray/corner@2x.png") 2x) 18 18, nesw-resize;
+  --paw-blocked: image-set(url("./cursors/gray/blocked.png") 1x, url("./cursors/gray/blocked@2x.png") 2x) 8 5, not-allowed;
+}
+
+[data-cat="white"] {
+  --cat-head: url("./cats/white/box-head.png");
+  --cat-body: url("./cats/white/standing-body.png");
+  --cat-foot-left: url("./cats/white/foot-left.png");
+  --cat-foot-right: url("./cats/white/foot-right.png");
+  --paw-default: image-set(url("./cursors/white/paw.png") 1x, url("./cursors/white/paw@2x.png") 2x) 2 9, default;
+  --paw: image-set(url("./cursors/white/pointer.png") 1x, url("./cursors/white/pointer@2x.png") 2x) 7 7, pointer;
+  --paw-grab: image-set(url("./cursors/white/grab.png") 1x, url("./cursors/white/grab@2x.png") 2x) 9 7, grab;
+  --paw-grabbing: image-set(url("./cursors/white/grabbing.png") 1x, url("./cursors/white/grabbing@2x.png") 2x) 9 4, grabbing;
+  --paw-text: image-set(url("./cursors/white/text.png") 1x, url("./cursors/white/text@2x.png") 2x) 7 16, text;
+  --paw-cross: image-set(url("./cursors/white/cross.png") 1x, url("./cursors/white/cross@2x.png") 2x) 16 18, crosshair;
+  --paw-ew: image-set(url("./cursors/white/ew.png") 1x, url("./cursors/white/ew@2x.png") 2x) 22 15, ew-resize;
+  --paw-move: image-set(url("./cursors/white/move.png") 1x, url("./cursors/white/move@2x.png") 2x) 26 25, move;
+  --paw-ns: image-set(url("./cursors/white/ns.png") 1x, url("./cursors/white/ns@2x.png") 2x) 14 22, ns-resize;
+  --paw-nwse: image-set(url("./cursors/white/corner.png") 1x, url("./cursors/white/corner@2x.png") 2x) 18 18, nwse-resize;
+  --paw-nesw: image-set(url("./cursors/white/corner.png") 1x, url("./cursors/white/corner@2x.png") 2x) 18 18, nesw-resize;
+  --paw-blocked: image-set(url("./cursors/white/blocked.png") 1x, url("./cursors/white/blocked@2x.png") 2x) 8 5, not-allowed;
+}
+
+[data-cat="calico"] {
+  --cat-head: url("./cats/calico/box-head.png");
+  --cat-body: url("./cats/calico/standing-body.png");
+  --cat-foot-left: url("./cats/calico/foot-left.png");
+  --cat-foot-right: url("./cats/calico/foot-right.png");
+  --paw-default: image-set(url("./cursors/calico/paw.png") 1x, url("./cursors/calico/paw@2x.png") 2x) 2 9, default;
+  --paw: image-set(url("./cursors/calico/pointer.png") 1x, url("./cursors/calico/pointer@2x.png") 2x) 7 7, pointer;
+  --paw-grab: image-set(url("./cursors/calico/grab.png") 1x, url("./cursors/calico/grab@2x.png") 2x) 9 7, grab;
+  --paw-grabbing: image-set(url("./cursors/calico/grabbing.png") 1x, url("./cursors/calico/grabbing@2x.png") 2x) 9 4, grabbing;
+  --paw-text: image-set(url("./cursors/calico/text.png") 1x, url("./cursors/calico/text@2x.png") 2x) 7 16, text;
+  --paw-cross: image-set(url("./cursors/calico/cross.png") 1x, url("./cursors/calico/cross@2x.png") 2x) 16 18, crosshair;
+  --paw-ew: image-set(url("./cursors/calico/ew.png") 1x, url("./cursors/calico/ew@2x.png") 2x) 22 15, ew-resize;
+  --paw-move: image-set(url("./cursors/calico/move.png") 1x, url("./cursors/calico/move@2x.png") 2x) 26 25, move;
+  --paw-ns: image-set(url("./cursors/calico/ns.png") 1x, url("./cursors/calico/ns@2x.png") 2x) 14 22, ns-resize;
+  --paw-nwse: image-set(url("./cursors/calico/corner.png") 1x, url("./cursors/calico/corner@2x.png") 2x) 18 18, nwse-resize;
+  --paw-nesw: image-set(url("./cursors/calico/corner.png") 1x, url("./cursors/calico/corner@2x.png") 2x) 18 18, nesw-resize;
+  --paw-blocked: image-set(url("./cursors/calico/blocked.png") 1x, url("./cursors/calico/blocked@2x.png") 2x) 8 5, not-allowed;
+}
+
+[data-cat="black"] {
+  --cat-head: url("./cats/black/box-head.png");
+  --cat-body: url("./cats/black/standing-body.png");
+  --cat-foot-left: url("./cats/black/foot-left.png");
+  --cat-foot-right: url("./cats/black/foot-right.png");
+  --paw-default: image-set(url("./cursors/black/paw.png") 1x, url("./cursors/black/paw@2x.png") 2x) 2 9, default;
+  --paw: image-set(url("./cursors/black/pointer.png") 1x, url("./cursors/black/pointer@2x.png") 2x) 7 7, pointer;
+  --paw-grab: image-set(url("./cursors/black/grab.png") 1x, url("./cursors/black/grab@2x.png") 2x) 9 7, grab;
+  --paw-grabbing: image-set(url("./cursors/black/grabbing.png") 1x, url("./cursors/black/grabbing@2x.png") 2x) 9 4, grabbing;
+  --paw-text: image-set(url("./cursors/black/text.png") 1x, url("./cursors/black/text@2x.png") 2x) 7 16, text;
+  --paw-cross: image-set(url("./cursors/black/cross.png") 1x, url("./cursors/black/cross@2x.png") 2x) 16 18, crosshair;
+  --paw-ew: image-set(url("./cursors/black/ew.png") 1x, url("./cursors/black/ew@2x.png") 2x) 22 15, ew-resize;
+  --paw-move: image-set(url("./cursors/black/move.png") 1x, url("./cursors/black/move@2x.png") 2x) 26 25, move;
+  --paw-ns: image-set(url("./cursors/black/ns.png") 1x, url("./cursors/black/ns@2x.png") 2x) 14 22, ns-resize;
+  --paw-nwse: image-set(url("./cursors/black/corner.png") 1x, url("./cursors/black/corner@2x.png") 2x) 18 18, nwse-resize;
+  --paw-nesw: image-set(url("./cursors/black/corner.png") 1x, url("./cursors/black/corner@2x.png") 2x) 18 18, nesw-resize;
+  --paw-blocked: image-set(url("./cursors/black/blocked.png") 1x, url("./cursors/black/blocked@2x.png") 2x) 8 5, not-allowed;
+}
+
+[data-cat="plain"] {
+  --paw-default: default;
+  --paw: pointer;
+  --paw-grab: grab;
+  --paw-grabbing: grabbing;
+  --paw-text: text;
+  --paw-cross: crosshair;
+  --paw-ew: ew-resize;
+  --paw-move: move;
+  --paw-ns: ns-resize;
+  --paw-nwse: nwse-resize;
+  --paw-nesw: nesw-resize;
+  --paw-blocked: not-allowed;
+}

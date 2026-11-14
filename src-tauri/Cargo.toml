@@ -1,0 +1,70 @@
+[package]
+name = "catail-convert"
+version = "0.1.0"
+description = "Offline file converter from Catail Studio"
+authors = ["Umut Uğraşan"]
+license = "MIT"
+edition = "2021"
+publish = false
+
+[lib]
+name = "catail_convert_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+# Parallel batches.
+rayon = "1"
+
+# Images. AVIF is encoded in pure Rust (ravif); decoding it needs a C library, so the window
+# decodes AVIF files itself (WebView2) and hands the pixels over as PNG.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff", "ico", "gif", "avif"] }
+webp = "0.3"
+resvg = "0.45"
+img-parts = "0.4"
+infer = "0.19"
+
+# Documents.
+lopdf = "0.38"
+printpdf = { version = "0.7", default-features = false, features = ["font_subsetting"] }
+ttf-parser = "0.25"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+
+# Data.
+csv = "1"
+serde_yaml = "0.9"
+toml = "0.9"
+quick-xml = "0.38"
+encoding_rs = "0.8"
+
+# Archives.
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tar = "0.4"
+flate2 = "1"
+
+# Clipboard (Ctrl+V and "copy the result").
+arboard = "3"
+
+# FFmpeg download, only after the user agrees. Same TLS stack as Catail's updater.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "unwind"
