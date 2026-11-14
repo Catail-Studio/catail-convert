@@ -187,7 +187,7 @@ fn text_kind(text: &str) -> &'static str {
 /// Ctrl+V: copied files as they are; a copied picture or text saved to our temp folder.
 /// `stem` names saved content ("pano" in Turkish).
 #[tauri::command]
-pub fn paste_from_clipboard(stem: String) -> Result<Vec<String>, String> {
+pub async fn paste_from_clipboard(stem: String) -> Result<Vec<String>, String> {
     let mut clipboard = arboard::Clipboard::new().map_err(|e| e.to_string())?;
     if let Ok(files) = clipboard.get().file_list() {
         if !files.is_empty() {
@@ -247,7 +247,7 @@ pub async fn copy_output_to_clipboard(path: String) -> Result<String, String> {
 
 /// The file selected in an Explorer window.
 #[tauri::command]
-pub fn reveal_in_folder(path: String) -> Result<(), String> {
+pub async fn reveal_in_folder(path: String) -> Result<(), String> {
     let path = PathBuf::from(path);
     #[cfg(windows)]
     {
@@ -327,7 +327,7 @@ pub fn take_startup_files(state: tauri::State<AppState>) -> Vec<String> {
 }
 
 #[tauri::command]
-pub fn set_language(app: AppHandle, language: String) {
+pub async fn set_language(app: AppHandle, language: String) {
     if let Some(state) = app.try_state::<windows::Language>() {
         *state.0.lock().unwrap_or_else(|p| p.into_inner()) = if language == "en" { "en".into() } else { "tr".into() };
     }
@@ -335,17 +335,21 @@ pub fn set_language(app: AppHandle, language: String) {
 }
 
 #[tauri::command]
-pub fn show_main(app: AppHandle, paths: Option<Vec<String>>) {
+pub async fn show_main(app: AppHandle, paths: Option<Vec<String>>) {
     windows::send_to_main(&app, paths.unwrap_or_default());
 }
 
+// The window commands are async on purpose: a synchronous command runs on the main thread, and
+// on Windows building a webview window from there deadlocks WebView2. The new window then stays
+// blank (about:blank) and invisible, and the app's other calls (file dialog, drops) hang.
+
 #[tauri::command]
-pub fn hide_dropzone(app: AppHandle) {
+pub async fn hide_dropzone(app: AppHandle) {
     windows::hide_dropzone(&app);
 }
 
 #[tauri::command]
-pub fn toggle_dropzone(app: AppHandle) {
+pub async fn toggle_dropzone(app: AppHandle) {
     windows::toggle_dropzone(&app);
 }
 
