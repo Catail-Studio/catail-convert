@@ -102,7 +102,7 @@
     "limits": "Not in this version",
     "limitPdfPng": "PDF pages to images: that needs a full PDF renderer (pdfium/MuPDF, C/C++). It can't be done offline in pure Rust, so it isn't included.",
     "limitHtmlPdf": "HTML → PDF carries the text only; layout and CSS don't come along.",
-    "about": "Catail Studio · MIT licensed · open source · no telemetry"
+    "about": "Catail Studio · MIT licensed · open source"
   },
   "themes": {
     "orange": "Orange",

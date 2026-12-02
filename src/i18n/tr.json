@@ -102,7 +102,7 @@
     "limits": "Bu sürümde olmayanlar",
     "limitPdfPng": "PDF sayfalarını görsele çevirme: tam bir PDF çizici gerekir (pdfium/MuPDF, C/C++). Saf Rust ile çevrimdışı yapılamadığı için eklenmedi.",
     "limitHtmlPdf": "HTML → PDF yalnızca metni aktarır; sayfa düzeni ve CSS taşınmaz.",
-    "about": "Catail Studio · MIT lisanslı · açık kaynak · telemetri yok"
+    "about": "Catail Studio · MIT lisanslı · açık kaynak"
   },
   "themes": {
     "orange": "Turuncu",

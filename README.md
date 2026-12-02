@@ -2,7 +2,7 @@
 
 Dosyaları buluta yüklemeden, kendi bilgisayarında dönüştüren Windows aracı. Catail Studio'nun ikinci kedisi.
 
-- %100 çevrimdışı: hiçbir dosya bir sunucuya gitmez, telemetri yok, hesap yok.
+- %100 çevrimdışı: hiçbir dosya bir sunucuya gitmez, hesap yok.
 - Ücretsiz ve açık kaynak (MIT).
 - Catail'in pembe kedili teması, kedileri ve pati imleçleri.
 
