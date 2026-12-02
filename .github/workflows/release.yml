@@ -1,7 +1,9 @@
 name: Release
 
 # Builds the Windows installer and publishes it as a GitHub release whenever a version tag such
-# as v0.1.0 is pushed. The studio's website links to the newest installer by itself.
+# as v0.1.0 is pushed. The studio's website links to the newest installer by itself. With the
+# studio's updater key in the TAURI_SIGNING_PRIVATE_KEY secret (an organization secret), the installer
+# gets a .sig file that Catail Launcher checks before installing.
 on:
   push:
     tags: ["v*"]
@@ -36,8 +38,11 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
+          args: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && '--config src-tauri/tauri.signing.conf.json' || '' }}
           releaseName: Catail Convert ${{ github.ref_name }}
           releaseBody: |
             Kurulum için `Catail.Convert_..._x64-setup.exe` dosyasını indirip çalıştırın. Windows 10 ve 11, 64 bit.
